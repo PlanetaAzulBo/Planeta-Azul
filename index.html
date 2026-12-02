@@ -136,6 +136,14 @@
             border-radius: 14px 20px 16px 22px;
             box-shadow: 0 6px 14px rgba(20, 23, 26, 0.16);
         }
+
+        /* Corrección 180° para la foto de Nuestro Libro de Aventuras */
+        .rotate-fix-180 {
+            transform: rotate(180deg);
+        }
+        .group:hover .rotate-fix-180 {
+            transform: rotate(180deg) scale(1.05);
+        }
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-journal-sticky selection:text-journal-charcoal overflow-x-hidden">
@@ -148,7 +156,7 @@
                 <a href="#inicio" class="flex items-center gap-3 group">
                     <div class="w-11 h-11 sm:w-12 sm:h-12 bg-white border-[1.5px] border-journal-charcoal rounded-2xl p-1 flex items-center justify-center shadow-xs group-hover:rotate-3 transition-transform">
                         <img 
-                            src="2.jpg" 
+                            src="2_2.jpg" 
                             alt="Logo Planeta Azul" 
                             onerror="this.src='https://placehold.co/100x100/B9D6F2/14171A?text=PA'"
                             class="w-full h-full object-contain logo-blend"
@@ -165,19 +173,11 @@
                 </a>
 
                 <!-- Enlaces Desktop -->
-                <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-journal-charcoal">
+                <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-journal-charcoal">
                     <a href="#inicio" class="hover:text-journal-cobalt transition-colors">Inicio</a>
                     <a href="#categorias" class="hover:text-journal-cobalt transition-colors">Categorías</a>
                     <a href="#catalogo" class="hover:text-journal-cobalt transition-colors">Trabajos & Catálogo</a>
                     <a href="#proceso" class="hover:text-journal-cobalt transition-colors">Cómo Pedir</a>
-                    <div class="flex items-center gap-2 border-l border-journal-charcoal/20 pl-4">
-                        <a href="https://www.instagram.com/planetaazulbolivia_/?hl=es" target="_blank" rel="noopener noreferrer" aria-label="Instagram Planeta Azul Bolivia" title="Instagram @planetaazulbolivia_" class="w-8 h-8 rounded-full bg-white border border-journal-charcoal flex items-center justify-center text-journal-charcoal hover:bg-journal-sticky/50 transition-colors">
-                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-                        </a>
-                        <a href="https://www.facebook.com/share/16PDuLw6js/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook Planeta Azul Bolivia" title="Facebook Planeta Azul" class="w-8 h-8 rounded-full bg-white border border-journal-charcoal flex items-center justify-center text-journal-charcoal hover:bg-journal-sticky/50 transition-colors">
-                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-                        </a>
-                    </div>
                     <a href="#cotizar" class="px-5 py-2.5 rounded-full bg-journal-charcoal hover:bg-journal-cobalt text-white font-bold text-xs tracking-wider uppercase transition-colors shadow-sm">
                         Cotizar Idea ✦
                     </a>
@@ -196,16 +196,6 @@
             <a href="#categorias" class="mobile-link block px-3 py-2 rounded-xl hover:bg-journal-sticky/40 font-semibold text-sm">Nuestras Categorías</a>
             <a href="#catalogo" class="mobile-link block px-3 py-2 rounded-xl hover:bg-journal-sticky/40 font-semibold text-sm">Trabajos & Catálogo</a>
             <a href="#proceso" class="mobile-link block px-3 py-2 rounded-xl hover:bg-journal-sticky/40 font-semibold text-sm">Cómo Pedir</a>
-            <div class="flex items-center gap-3 px-3 pt-1">
-                <a href="https://www.instagram.com/planetaazulbolivia_/?hl=es" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-xl bg-white border border-journal-charcoal text-xs font-bold flex items-center justify-center gap-2 hover:bg-journal-sticky/40">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-                    Instagram
-                </a>
-                <a href="https://www.facebook.com/share/16PDuLw6js/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-xl bg-white border border-journal-charcoal text-xs font-bold flex items-center justify-center gap-2 hover:bg-journal-sticky/40">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-                    Facebook
-                </a>
-            </div>
             <a href="#cotizar" class="mobile-link block text-center py-2.5 rounded-full bg-journal-charcoal text-white font-bold text-xs uppercase tracking-wider mt-2">
                 Cotizar por WhatsApp ✦
             </a>
@@ -305,10 +295,10 @@
                             </div>
                         </div>
 
-                        <!-- Tarjeta Central con el Logo Oficial de Planeta Azul (2.jpg) -->
+                        <!-- Tarjeta Central con el Logo Oficial de Planeta Azul (2_2.jpg) -->
                         <div class="bg-white border-2 border-journal-charcoal rounded-3xl p-4 shadow-md flex flex-col items-center justify-center relative">
                             <img 
-                                src="2.jpg" 
+                                src="2_2.jpg" 
                                 alt="Logo Oficial Planeta Azul" 
                                 onerror="this.src='https://placehold.co/180x180/B9D6F2/14171A?text=PLANETA+AZUL'"
                                 class="w-32 h-32 sm:w-36 sm:h-36 object-contain logo-blend"
@@ -330,22 +320,22 @@
                                 <span class="w-1.5 h-1.5 rounded-full bg-journal-charcoal"></span>
                             </div>
                         </div>
-                    <div class="mt-8 pt-6 border-t border-white/15 space-y-3 text-xs">
-                        <div>
-                            <p class="text-journal-sky font-bold uppercase tracking-wider">WhatsApp Directo</p>
-                            <p class="text-lg font-extrabold">+591 77234605</p>
-                            <p class="text-white/60 text-[11px]">Recomendamos pedir con 5 a 7 días de anticipación.</p>
+
+                        <div class="brush-quote px-5 py-3 text-white">
+                            <p class="font-hand text-lg sm:text-xl leading-snug">
+                                “ Tus mejores recuerdos merecen vivir en papel. ”
+                            </p>
                         </div>
-                        <div class="pt-2 flex flex-wrap gap-2">
-                            <a href="https://www.instagram.com/planetaazulbolivia_/?hl=es" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-journal-sky hover:text-journal-charcoal text-white font-semibold transition-colors">
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-                                @planetaazulbolivia_
-                            </a>
-                            <a href="https://www.facebook.com/share/16PDuLw6js/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-journal-sky hover:text-journal-charcoal text-white font-semibold transition-colors">
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-                                Facebook
-                            </a>
-                        </div>
+                    </div>
+
+                    <!-- Botones de Acción -->
+                    <div class="flex flex-wrap gap-3 pt-1">
+                        <a href="#catalogo" class="px-6 py-3 rounded-full bg-journal-charcoal hover:bg-journal-cobalt text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-sm">
+                            Ver Trabajos Reales →
+                        </a>
+                        <a href="#cotizar" class="px-6 py-3 rounded-full bg-white hover:bg-journal-sticky/40 text-journal-charcoal border-[1.5px] border-journal-charcoal font-bold text-xs uppercase tracking-wider transition-colors">
+                            Cotizar Pedido
+                        </a>
                     </div>
                 </div>
 
@@ -537,11 +527,11 @@
                 
                 <!-- Producto Real 1: Álbum Mis 15 Años "Celes" -->
                 <article data-category="albumes celebraciones" class="product-card tab-card flex flex-col group">
-                    <div class="relative aspect-[4/3] bg-journal-bg border-b border-journal-charcoal/15 overflow-hidden cursor-pointer" onclick="abrirLightbox('bae1d716-b85e-4a09-8eb4-beeb3f0d8dcd_2.JPEG', 'Álbum de 15 Años — Edición Celes (Acuarela rosa, destellos dorados y cordón de yute)', false)">
+                    <div class="relative aspect-[4/3] bg-journal-bg border-b border-journal-charcoal/15 overflow-hidden cursor-pointer" onclick="abrirLightbox('bae1d716-b85e-4a09-8eb4-beeb3f0d8dcd.JPEG', 'Álbum Temático Mis 15 Años — Edición Celes (Acuarela rosa, destellos dorados y cordón de yute)', false)">
                         <img 
-                            src="bae1d716-b85e-4a09-8eb4-beeb3f0d8dcd_2.JPEG" 
-                            alt="Álbum de 15 Años - Celes"
-                            onerror="this.src='https://placehold.co/600x450/B9D6F2/14171A?text=Album+de+15+Anos'"
+                            src="bae1d716-b85e-4a09-8eb4-beeb3f0d8dcd.JPEG" 
+                            alt="Álbum Temático Mis 15 Años - Celes"
+                            onerror="this.src='https://placehold.co/600x450/B9D6F2/14171A?text=Album+Mis+15+Anos'"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         >
                         <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-journal-charcoal text-journal-sky font-bold text-[10px] uppercase tracking-wider">
@@ -554,7 +544,7 @@
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
                             <h3 class="font-extrabold text-lg text-journal-charcoal mb-2">
-                                Álbum de 15 Años "Celes"
+                                Álbum Mis 15 Años "Celes"
                             </h3>
                             <p class="text-xs sm:text-sm text-journal-muted leading-relaxed mb-4">
                                 Encuadernación artesanal con cordón de yute, fondo en acuarela pastel, destellos dorados e ilustración personalizada.
@@ -568,12 +558,12 @@
 
                 <!-- Producto Real 2: Nuestro Libro de Aventuras -->
                 <article data-category="albumes" class="product-card tab-card flex flex-col group">
-                    <div class="relative aspect-[4/3] bg-journal-bg border-b border-journal-charcoal/15 overflow-hidden cursor-pointer" onclick="abrirLightbox('image_af68bf.jpg', 'Álbum Nuestro Libro de Aventuras — Acabado textura cuero vintage, lomo rojo anillado y esquineros negros', false)">
+                    <div class="relative aspect-[4/3] bg-journal-bg border-b border-journal-charcoal/15 overflow-hidden cursor-pointer" onclick="abrirLightbox('image_ad9a89.jpg', 'Álbum Nuestro Libro de Aventuras — Acabado textura cuero vintage, lomo rojo y detalles de viaje', true)">
                         <img 
-                            src="image_af68bf.jpg" 
+                            src="image_ad9a89.jpg" 
                             alt="Álbum Nuestro Libro de Aventuras"
                             onerror="this.src='https://placehold.co/600x450/B9D6F2/14171A?text=Libro+de+Aventuras'"
-                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            class="w-full h-full object-cover rotate-fix-180 transition-transform duration-500"
                         >
                         <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-journal-charcoal text-journal-sky font-bold text-[10px] uppercase tracking-wider">
                             ★ Trabajo Real
@@ -588,7 +578,7 @@
                                 Nuestro Libro de Aventuras
                             </h3>
                             <p class="text-xs sm:text-sm text-journal-muted leading-relaxed mb-4">
-                                Acabado en textura tipo cuero vintage, lomo rojo anillado, esquineros reforzados y hojas gruesas para fotos.
+                                Acabado en textura tipo cuero vintage, lomo rojo contrastante, esquineros reforzados y hojas gruesas para fotos.
                             </p>
                         </div>
                         <button type="button" onclick="seleccionarProducto('Álbum Nuestro Libro de Aventuras')" class="w-full py-2.5 rounded-full bg-journal-charcoal hover:bg-journal-cobalt text-white font-bold text-xs uppercase tracking-wider transition-colors">
@@ -844,7 +834,7 @@
             <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/15">
                 <div class="flex items-center gap-3.5">
                     <div class="w-12 h-12 rounded-2xl bg-white p-1 flex items-center justify-center">
-                        <img src="2.jpg" alt="Logo Planeta Azul" onerror="this.src='https://placehold.co/80x80/B9D6F2/14171A?text=PA'" class="w-full h-full object-contain">
+                        <img src="2_2.jpg" alt="Logo Planeta Azul" onerror="this.src='https://placehold.co/80x80/B9D6F2/14171A?text=PA'" class="w-full h-full object-contain">
                     </div>
                     <div>
                         <span class="font-display text-2xl tracking-wide text-white block leading-none">PLANETA AZUL</span>
@@ -859,30 +849,12 @@
                     <a href="#cotizar" class="hover:text-journal-sky">Cotizar</a>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-center gap-2.5">
-                    <a href="https://www.instagram.com/planetaazulbolivia_/?hl=es" 
-                       target="_blank" 
-                       rel="noopener noreferrer"
-                       aria-label="Instagram Planeta Azul"
-                       class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-journal-sky hover:text-journal-charcoal text-white font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-colors">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-                        Instagram
-                    </a>
-                    <a href="https://www.facebook.com/share/16PDuLw6js/?mibextid=wwXIfr" 
-                       target="_blank" 
-                       rel="noopener noreferrer"
-                       aria-label="Facebook Planeta Azul"
-                       class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-journal-sky hover:text-journal-charcoal text-white font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-colors">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-                        Facebook
-                    </a>
-                    <a href="https://wa.me/59177234605?text=Hola%20Planeta%20Azul%20%F0%9F%8C%8E%E2%9C%A8%2C%20me%20gustar%C3%ADa%20cotizar%20un%20dise%C3%B1o%20personalizado." 
-                       target="_blank" 
-                       rel="noopener noreferrer"
-                       class="px-5 py-2.5 rounded-full bg-journal-sky text-journal-charcoal font-extrabold text-xs uppercase tracking-wider hover:bg-white transition-colors">
-                        WhatsApp: 77234605
-                    </a>
-                </div>
+                <a href="https://wa.me/59177234605?text=Hola%20Planeta%20Azul%20%F0%9F%8C%8E%E2%9C%A8%2C%20me%20gustar%C3%ADa%20cotizar%20un%20dise%C3%B1o%20personalizado." 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="px-5 py-2.5 rounded-full bg-journal-sky text-journal-charcoal font-extrabold text-xs uppercase tracking-wider hover:bg-white transition-colors">
+                    WhatsApp: 77234605
+                </a>
             </div>
 
             <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-white/60 gap-2">
