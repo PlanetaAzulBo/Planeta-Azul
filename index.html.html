@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLANETA AZUL — Papelería Creativa, Álbumes & Celebraciones</title>
+    
+    <!-- Google Fonts: Anton / Oswald (Títulos altos condensados como la referencia) + Caveat (Letra manuscrita doodle) + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        journal: {
+                            bg: '#EEF2F6',
+                            card: '#F8FAFC',
+                            sticky: '#B9D6F2',
+                            sky: '#6BA4D9',
+                            cobalt: '#4C8AC4',
+                            charcoal: '#14171A',
+                            muted: '#5A6572',
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Anton"', 'sans-serif'],
+                        hand: ['"Caveat"', 'cursive'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo estilo papel de diario / scrapbook con textura suave */
+        body {
+            background-color: #EEF2F6;
+            background-image: 
+                radial-gradient(rgba(76, 138, 196, 0.08) 1px, transparent 0),
+                radial-gradient(rgba(20, 23, 26, 0.04) 1px, transparent 0);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+            color: #14171A;
+        }
+
+        /* Cuadrícula tipo hoja de libreta decorativa */
+        .notebook-grid {
+            background-image: 
+                linear-gradient(to right, rgba(107, 164, 217, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(107, 164, 217, 0.25) 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+
+        .logo-blend {
+            mix-blend-mode: multiply;
+        }
+
+        /* Nota adhesiva azul con sombra realista */
+        .sticky-note {
+            background: linear-gradient(145deg, #C7DFF7 0%, #B4D3F0 100%);
+            box-shadow: 0 10px 20px -5px rgba(20, 23, 26, 0.14), 0 2px 6px rgba(20, 23, 26, 0.08);
+            transform: rotate(2.5deg);
+            transition: transform 0.25s ease;
+        }
+        .sticky-note:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        /* Tarjeta estilo bloque negro + panel redondeado con pestaña triangular */
+        .tab-card {
+            border: 1.5px solid #14171A;
+            border-radius: 22px;
+            background-color: #F8FAFC;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(20, 23, 26, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .tab-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(20, 23, 26, 0.09);
+        }
+
+        /* Pestaña negra izquierda apuntando hacia la derecha */
+        .black-tab-left {
+            background-color: #14171A;
+            position: relative;
+        }
+        @media (min-width: 640px) {
+            .black-tab-left::after {
+                content: '';
+                position: absolute;
+                right: -11px;
+                top: 50%;
+                transform: translateY(-50%);
+                border-top: 11px solid transparent;
+                border-bottom: 11px solid transparent;
+                border-left: 12px solid #14171A;
+                z-index: 10;
+            }
+        }
+
+        /* Pestaña negra derecha apuntando hacia la izquierda */
+        .black-tab-right {
+            background-color: #14171A;
+            position: relative;
+        }
+        @media (min-width: 640px) {
+            .black-tab-right::before {
+                content: '';
+                position: absolute;
+                left: -11px;
+                top: 50%;
+                transform: translateY(-50%);
+                border-top: 11px solid transparent;
+                border-bottom: 11px solid transparent;
+                border-right: 12px solid #14171A;
+                z-index: 10;
+            }
+        }
+
+        /* Pincelada de acuarela azul estilo referencia */
+        .watercolor-brush {
+            background: linear-gradient(120deg, rgba(107, 164, 217, 0.35) 0%, rgba(76, 138, 196, 0.72) 55%, rgba(107, 164, 217, 0.25) 100%);
+            border-radius: 30% 70% 60% 40% / 50% 40% 60% 50%;
+        }
+
+        /* Etiqueta negra tipo pincelada para frases */
+        .brush-quote {
+            background-color: #14171A;
+            border-radius: 14px 20px 16px 22px;
+            box-shadow: 0 6px 14px rgba(20, 23, 26, 0.16);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-journal-sticky selection:text-journal-charcoal overflow-x-hidden">
+
+    <!-- ==================== NAVEGACIÓN SUPERIOR ESTILO LIBRETA ==================== -->
+    <header class="sticky top-0 z-50 bg-journal-bg/90 backdrop-blur-md border-b border-journal-charcoal/15">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo Planeta Azul -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 bg-white border-[1.5px] border-journal-charcoal rounded-2xl p-1 flex items-center justify-center shadow-xs group-hover:rotate-3 transition-transform">
+                        <img 
+                            src="2.png" 
+                            alt="Logo Planeta Azul" 
+                            onerror="this.src='https://placehold.co/100x100/B9D6F2/14171A?text=PA'"
+                            class="w-full h-full object-contain logo-blend"
+                        >
+                    </div>
+                    <div>
+                        <span class="font-display text-xl sm:text-2xl tracking-wide text-journal-charcoal block leading-none">
+                            PLANETA AZUL
+                        </span>
+                        <span class="font-hand text-base text-journal-cobalt font-bold block leading-none mt-0.5">
+                            papelería creativa & recuerdos
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-journal-charcoal">
+                    <a href="#inicio" class="hover:text-journal-cobalt transition-colors">Inicio</a>
+                    <a href="#categorias" class="hover:text-journal-cobalt transition-colors">Categorías</a>
+                    <a href="#catalogo" class="hover:text-journal-cobalt transition-colors">Trabajos & Catálogo</a>
+                    <a href="#proceso" class="hover:text-journal-cobalt transition-colors">Cómo Pedir</a>
+                    <div class="flex items-center gap-2 border-l border-journal-charcoal/20 pl-4">
+                        <a href="https://www.instagram.com/planetaazulbolivia_/?hl=es" target="_blank" rel="noopener noreferrer" aria-label="Instagram Planeta Azul Bolivia" title="Instagram @planetaazulbolivia_" class="w-8 h-8 rounded-full bg-white border border-journal-charcoal flex items-center justify-center text-journal-charcoal hover:bg-journal-sticky/50 transition-colors">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                        </a>
+                        <a href="https://www.facebook.com/share/16PDuLw6js/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook Planeta Azul Bolivia" title="Facebook Planeta Azul" class="w-8 h-8 rounded-full bg-white border border-journal-charcoal flex items-center justify-center text-journal-charcoal hover:bg-journal-sticky/50 transition-colors">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        </a>
+                    </div>
+                    <a href="#cotizar" class="px-5 py-2.5 rounded-full bg-journal-charcoal hover:bg-journal-cobalt text-white font-bold text-xs tracking-wider uppercase transition-colors shadow-sm">
+                        Cotizar Idea ✦
+                    </a>
+                </nav>
+
+                <!-- Botón Móvil -->
+                <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="md:hidden px-3.5 py-2 rounded-xl bg-journal-charcoal text-white font-bold text-xs tracking-wider uppercase">
+                    <span id="menu-text">Menú</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-journal-card border-b border-journal-charcoal/20 px-4 py-4 space-y-2">
+            <a href="#inicio" class="mobile-link block px-3 py-2 rounded-xl hover:bg-journal-sticky/40 font-semibold text-sm">Inicio</a>
+            <a href="#categorias" class="mobile-link block px-3 py-2 rounded-xl hover:bg-journal-sticky/40 font-semibold text-sm">Nuestras Categorías</a>
+            <a href="#catalogo" class="mobile-link block px-3 py-2 rounded-xl hover:bg-journal-sticky/40 font-semibold text-sm">Trabajos & Catálogo</a>
+            <a href="#proceso" class="mobile-link block px-3 py-2 rounded-xl hover:bg-journal-sticky/40 font-semibold text-sm">Cómo Pedir</a>
+            <div class="flex items-center gap-3 px-3 pt-1">
+                <a href="https://www.instagram.com/planetaazulbolivia_/?hl=es" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-xl bg-white border border-journal-charcoal text-xs font-bold flex items-center justify-center gap-2 hover:bg-journal-sticky/40">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                    Instagram
+                </a>
+                <a href="https://www.facebook.com/share/16PDuLw6js/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-xl bg-white border border-journal-charcoal text-xs font-bold flex items-center justify-center gap-2 hover:bg-journal-sticky/40">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    Facebook
+                </a>
+            </div>
+            <a href="#cotizar" class="mobile-link block text-center py-2.5 rounded-full bg-journal-charcoal text-white font-bold text-xs uppercase tracking-wider mt-2">
+                Cotizar por WhatsApp ✦
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== SECCIÓN PRINCIPAL ESTILO SCRAPBOOK / BULLET JOURNAL ==================== -->
+    <section id="inicio" class="relative pt-8 pb-14 sm:pt-12 sm:pb-20 overflow-hidden">
+        <!-- Cuadrícula decorativa esquina superior izquierda (como la imagen) -->
+        <div class="hidden sm:block absolute top-0 left-0 w-72 h-56 notebook-grid opacity-80 pointer-events-none rounded-br-3xl"></div>
+
+        <!-- Pincelada de acuarela azul inferior izquierda -->
+        <div class="hidden lg:block absolute -bottom-10 -left-16 w-[440px] h-48 watercolor-brush -rotate-12 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start">
+                
+                <!-- COLUMNA IZQUIERDA (Estilo portada de diario: Título grande + Nota adhesiva + Sello Logo + Botón azul) -->
+                <div class="md:col-span-5 space-y-6">
+                    
+                    <!-- Fila Superior: Estrellita Doodle + Nota Adhesiva con Clip Metálico -->
+                    <div class="flex items-start justify-between gap-4 pt-2">
+                        <!-- Estrella y destellos dibujados a mano -->
+                        <div class="pt-3 pl-1">
+                            <svg class="w-11 h-11 text-journal-charcoal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M24 5L29 18L43 19L32 28L35 42L24 34L13 42L16 28L5 19L19 18L24 5Z"/>
+                            </svg>
+                            <svg class="w-5 h-5 text-journal-charcoal ml-12 -mt-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z"/>
+                            </svg>
+                        </div>
+
+                        <!-- Nota Adhesiva Azul con Clip Negro arriba (idéntica a la referencia) -->
+                        <div class="relative pt-4 pr-2">
+                            <!-- Clip Binder Metálico Negro -->
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center">
+                                <div class="w-5 h-4 border-2 border-journal-charcoal rounded-t-full -mb-1"></div>
+                                <div class="w-9 h-6 bg-journal-charcoal rounded-md shadow-sm flex items-center justify-center">
+                                    <div class="w-5 h-0.5 bg-white/40 rounded"></div>
+                                </div>
+                            </div>
+
+                            <!-- Papel Post-it Azul -->
+                            <div class="sticky-note rounded-lg p-4 pt-5 w-56 sm:w-60 text-xs font-semibold text-journal-charcoal space-y-2 border border-journal-sky/40">
+                                <div class="flex items-center gap-2">
+                                    <span>📖</span>
+                                    <span>Álbumes Fotográficos</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span>📓</span>
+                                    <span>Cuadernos a Medida</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span>🎂</span>
+                                    <span>Cumpleaños & 15 Años</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Título Principal Condensado Alto (Estilo "CLASS SCHEDULE" de la imagen) -->
+                    <div class="relative">
+                        <h1 class="font-display text-6xl sm:text-7xl tracking-tight leading-[0.94] uppercase">
+                            <span class="text-journal-charcoal block">PLANETA</span>
+                            <span class="text-journal-sky block">CREATIVO</span>
+                        </h1>
+
+                        <!-- Destellos doodle al lado del título -->
+                        <svg class="w-7 h-7 text-journal-cobalt absolute top-14 right-4 sm:right-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+                        </svg>
+
+                        <!-- Subtítulo con líneas horizontales a los lados (como "— BSIT 3-3 —") -->
+                        <div class="flex items-center gap-3 mt-4 max-w-xs">
+                            <span class="h-[2px] flex-1 bg-journal-charcoal"></span>
+                            <span class="font-extrabold text-xs sm:text-sm tracking-[0.2em] uppercase text-journal-charcoal">
+                                PLANETA AZUL
+                            </span>
+                            <span class="h-[2px] flex-1 bg-journal-charcoal"></span>
+                        </div>
+                    </div>
+
+                    <!-- Zona Ilustrada Izquierda: Coronita doodle + Palabras manuscritas + Sello con Logo Planeta Azul -->
+                    <div class="relative flex items-center gap-5 pt-2">
+                        <!-- Columna izquierda con coronita y palabras manuscritas ("Plan / Prepare / Progress" -> "Diseña / Crea / Celebra") -->
+                        <div class="space-y-3 shrink-0">
+                            <!-- Coronita dibujada a mano -->
+                            <svg class="w-12 h-9 text-journal-cobalt -rotate-12" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 28L4 10L16 19L24 7L32 19L44 10L42 28H6Z"/>
+                                <line x1="6" y1="32" x2="42" y2="32"/>
+                            </svg>
+
+                            <div class="font-hand text-2xl font-bold text-journal-charcoal leading-tight -rotate-6 pl-1">
+                                <p>Diseña</p>
+                                <p class="pl-2 text-journal-cobalt">Crea</p>
+                                <p class="pl-1">Celebra <span class="text-sm">✦</span></p>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta Central con el Logo Oficial de Planeta Azul (2.png) -->
+                        <div class="bg-white border-2 border-journal-charcoal rounded-3xl p-4 shadow-md flex flex-col items-center justify-center relative">
+                            <img 
+                                src="2.png" 
+                                alt="Logo Oficial Planeta Azul" 
+                                onerror="this.src='https://placehold.co/180x180/B9D6F2/14171A?text=PLANETA+AZUL'"
+                                class="w-32 h-32 sm:w-36 sm:h-36 object-contain logo-blend"
+                            >
+                            <span class="mt-1 px-3 py-0.5 rounded-full bg-journal-sticky/60 text-[10px] font-bold uppercase tracking-wider text-journal-charcoal">
+                                100% Hecho a Mano
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Frase en etiqueta negra + Botón azul de costura (idéntico a la esquina inferior izquierda de la imagen) -->
+                    <div class="flex items-center gap-4 pt-1">
+                        <!-- Botón de costura azul -->
+                        <div class="w-12 h-12 shrink-0 rounded-full bg-journal-cobalt border-2 border-journal-charcoal shadow-md flex items-center justify-center">
+                            <div class="w-8 h-8 rounded-full border border-dashed border-white/70 grid grid-cols-2 gap-1 p-1.5 place-items-center">
+                                <span class="w-1.5 h-1.5 rounded-full bg-journal-charcoal"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-journal-charcoal"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-journal-charcoal"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-journal-charcoal"></span>
+                            </div>
+                        </div>
+
+                        <!-- Etiqueta Negra estilo pincelada -->
+                        <div class="brush-quote px-5 py-3 text-white">
+                            <p class="font-hand text-xl sm:text-2xl leading-tight font-bold">
+                                Cada proyecto es una realidad <span class="text-journal-sky">en Planeta Azul.</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLUMNA DERECHA (Tarjetas con bloques negros y pestañas apuntando al contenido, igual que MON/TUES/WED/THU/FRI/SAT) -->
+                <div id="categorias" class="md:col-span-7 space-y-4">
+                    
+                    <!-- TARJETA 1: Bloque Negro Izquierda (ÁLBUMES) + Contenido Derecha -->
+                    <div class="tab-card grid grid-cols-1 sm:grid-cols-12">
+                        <div class="sm:col-span-4 black-tab-left p-4 flex flex-col items-center justify-center text-center">
+                            <span class="font-display text-2xl lg:text-3xl xl:text-4xl text-journal-sky tracking-wide uppercase">ÁLBUMES</span>
+                            <!-- Estrellita blanca doodle -->
+                            <svg class="w-6 h-6 text-white mt-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M12 2L14.5 9L22 9.5L16 14.5L18 22L12 17.5L6 22L8 14.5L2 9.5L9.5 9L12 2Z"/>
+                            </svg>
+                        </div>
+                        <div class="sm:col-span-8 p-5 sm:p-6 divide-y divide-journal-charcoal/15">
+                            <div class="pb-3.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 class="font-extrabold text-sm sm:text-base text-journal-charcoal flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-journal-cobalt"></span>
+                                        Álbumes Temáticos & 15 Años
+                                    </h3>
+                                    <button type="button" onclick="seleccionarProducto('Álbum Temático Mis 15 Años')" class="text-xs font-bold text-journal-cobalt hover:underline">Cotizar →</button>
+                                </div>
+                                <p class="text-xs text-journal-muted mt-1 pl-4">
+                                    Libros de firmas y recuerdos con cordón de yute, acuarela y detalles dorados.
+                                </p>
+                            </div>
+                            <div class="pt-3.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 class="font-extrabold text-sm sm:text-base text-journal-charcoal flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-journal-cobalt"></span>
+                                        Nuestro Libro de Aventuras & Parejas
+                                    </h3>
+                                    <button type="button" onclick="seleccionarProducto('Álbum Nuestro Libro de Aventuras')" class="text-xs font-bold text-journal-cobalt hover:underline">Cotizar →</button>
+                                </div>
+                                <p class="text-xs text-journal-muted mt-1 pl-4">
+                                    Tapa dura vintage, hojas de alto gramaje y espacio para tus fotos favoritas.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TARJETA 2: Contenido Izquierda + Bloque Negro Derecha (CUADERNOS) -->
+                    <div class="tab-card grid grid-cols-1 sm:grid-cols-12">
+                        <div class="sm:col-span-8 p-5 sm:p-6 divide-y divide-journal-charcoal/15 order-2 sm:order-1">
+                            <div class="pb-3.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 class="font-extrabold text-sm sm:text-base text-journal-charcoal flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-journal-cobalt"></span>
+                                        Cuadernos & Agendas Personalizadas
+                                    </h3>
+                                    <button type="button" onclick="seleccionarProducto('Cuaderno / Agenda Personalizada')" class="text-xs font-bold text-journal-cobalt hover:underline">Cotizar →</button>
+                                </div>
+                                <p class="text-xs text-journal-muted mt-1 pl-4">
+                                    Portadas exclusivas con tu nombre, laminado mate o brillante y anillado resistente.
+                                </p>
+                            </div>
+                            <div class="pt-3.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 class="font-extrabold text-sm sm:text-base text-journal-charcoal flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-journal-cobalt"></span>
+                                        Planners, Diarios & Recetarios
+                                    </h3>
+                                    <button type="button" onclick="seleccionarProducto('Set de Regalo / Libreta Especial')" class="text-xs font-bold text-journal-cobalt hover:underline">Cotizar →</button>
+                                </div>
+                                <p class="text-xs text-journal-muted mt-1 pl-4">
+                                    Interiores organizados a medida y sets de regalo listos para sorprender.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="sm:col-span-4 black-tab-right p-4 flex flex-col items-center justify-center text-center order-1 sm:order-2">
+                            <span class="font-display text-2xl lg:text-3xl text-journal-sky tracking-wide uppercase">CUADERNOS</span>
+                            <!-- Rayitas doodle blancas -->
+                            <div class="flex items-center gap-1.5 mt-2 text-white text-xs">
+                                <span>\</span><span>|</span><span>/</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TARJETA 3: Bloque Negro Izquierda (FIESTAS) + Contenido Derecha -->
+                    <div class="tab-card grid grid-cols-1 sm:grid-cols-12">
+                        <div class="sm:col-span-4 black-tab-left p-4 flex flex-col items-center justify-center text-center">
+                            <span class="font-display text-2xl lg:text-3xl xl:text-4xl text-journal-sky tracking-wide uppercase">FIESTAS</span>
+                            <!-- Corazón doodle blanco -->
+                            <svg class="w-6 h-6 text-white mt-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M12 20.5C12 20.5 4 15.2 4 9.2C4 6.5 6.1 4.5 8.6 4.5C10.2 4.5 11.4 5.3 12 6.4C12.6 5.3 13.8 4.5 15.4 4.5C17.9 4.5 20 6.5 20 9.2C20 15.2 12 20.5 12 20.5Z"/>
+                            </svg>
+                        </div>
+                        <div class="sm:col-span-8 p-5 sm:p-6 divide-y divide-journal-charcoal/15">
+                            <div class="pb-3.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 class="font-extrabold text-sm sm:text-base text-journal-charcoal flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-journal-cobalt"></span>
+                                        Kits de Cumpleaños & Cake Toppers 3D
+                                    </h3>
+                                    <button type="button" onclick="seleccionarProducto('Kit de Cumpleaños / Cake Toppers 3D')" class="text-xs font-bold text-journal-cobalt hover:underline">Cotizar →</button>
+                                </div>
+                                <p class="text-xs text-journal-muted mt-1 pl-4">
+                                    Toppers en capas con relieve, banderines con nombre, etiquetas y cajitas dulceras.
+                                </p>
+                            </div>
+                            <div class="pt-3.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 class="font-extrabold text-sm sm:text-base text-journal-charcoal flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-journal-cobalt"></span>
+                                        Invitaciones Artesanales & Digitales
+                                    </h3>
+                                    <button type="button" onclick="seleccionarProducto('Invitaciones y Tarjetería')" class="text-xs font-bold text-journal-cobalt hover:underline">Cotizar →</button>
+                                </div>
+                                <p class="text-xs text-journal-muted mt-1 pl-4">
+                                    Tarjetería temática para cumpleaños, baby showers, bautizos y 15 años.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FILA INFERIOR DIVIDIDA EN DOS TARJETAS (Igual que FRI "NO CLASSES" + SAT de la referencia) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                        <!-- Tarjeta Izquierda: Estudio Online con tacita doodle -->
+                        <div class="sm:col-span-5 tab-card grid grid-cols-12">
+                            <div class="col-span-5 black-tab-left p-4 flex flex-col items-center justify-center text-center">
+                                <span class="font-display text-2xl text-journal-sky uppercase">100%</span>
+                                <span class="w-6 h-6 rounded-full border border-white text-white text-[10px] flex items-center justify-center mt-1.5">◡</span>
+                            </div>
+                            <div class="col-span-7 bg-journal-sticky/45 p-4 flex flex-col items-center justify-center text-center">
+                                <span class="text-2xl mb-1">☕✨</span>
+                                <span class="font-extrabold text-xs uppercase tracking-wider text-journal-charcoal">
+                                    100% Hecho a Mano
+                                </span>
+                                <span class="text-[11px] text-journal-muted mt-0.5">Estudio Online</span>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta Derecha: WhatsApp Directo -->
+                        <div class="sm:col-span-7 tab-card grid grid-cols-12">
+                            <div class="col-span-4 black-tab-left p-4 flex flex-col items-center justify-center text-center">
+                                <span class="font-display text-2xl text-journal-sky uppercase">ENVÍOS</span>
+                                <span class="text-white text-xs mt-1">☆</span>
+                            </div>
+                            <div class="col-span-8 p-4 flex flex-col items-center justify-center text-center">
+                                <h4 class="font-extrabold text-xs sm:text-sm text-journal-charcoal flex items-center justify-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-journal-cobalt shrink-0"></span>
+                                    Atención Directa por WhatsApp
+                                </h4>
+                                <p class="text-[11px] text-journal-muted mt-1">
+                                    Escríbenos al <strong>77234605</strong> para coordinar tu diseño y entrega.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TRABAJOS REALES & CATÁLOGO ==================== -->
+    <section id="catalogo" class="py-16 sm:py-20 border-t border-journal-charcoal/15 bg-white/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="font-hand text-2xl font-bold text-journal-cobalt block">✦ Hechos con mucho amor</span>
+                    <h2 class="font-display text-4xl sm:text-5xl text-journal-charcoal uppercase tracking-tight">
+                        NUESTRAS <span class="text-journal-sky">CREACIONES</span>
+                    </h2>
+                </div>
+
+                <!-- Filtros interactivos estilo cápsula -->
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="filtrarCatalogo('todos', this)" class="filter-btn px-4 py-2 rounded-full bg-journal-charcoal text-white font-bold text-xs uppercase tracking-wider transition-all">
+                        Todos
+                    </button>
+                    <button type="button" onclick="filtrarCatalogo('albumes', this)" class="filter-btn px-4 py-2 rounded-full bg-white text-journal-charcoal border border-journal-charcoal font-bold text-xs uppercase tracking-wider hover:bg-journal-sticky/40 transition-all">
+                        Álbumes
+                    </button>
+                    <button type="button" onclick="filtrarCatalogo('cuadernos', this)" class="filter-btn px-4 py-2 rounded-full bg-white text-journal-charcoal border border-journal-charcoal font-bold text-xs uppercase tracking-wider hover:bg-journal-sticky/40 transition-all">
+                        Cuadernos
+                    </button>
+                    <button type="button" onclick="filtrarCatalogo('celebraciones', this)" class="filter-btn px-4 py-2 rounded-full bg-white text-journal-charcoal border border-journal-charcoal font-bold text-xs uppercase tracking-wider hover:bg-journal-sticky/40 transition-all">
+                        Cumpleaños
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid de Productos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                
+                <!-- Producto Real 1: Álbum Mis 15 Años "Celes" -->
+                <article data-category="albumes celebraciones" class="product-card tab-card flex flex-col group">
+                    <div class="relative aspect-[4/3] bg-journal-bg border-b border-journal-charcoal/15 overflow-hidden cursor-pointer" onclick="abrirLightbox('bae1d716-b85e-4a09-8eb4-beeb3f0d8dcd.JPEG', 'Álbum de 15 Años — Edición Celes (Acuarela rosa, destellos dorados y cordón de yute)', false)">
+                        <img 
+                            src="bae1d716-b85e-4a09-8eb4-beeb3f0d8dcd.JPEG" 
+                            alt="Álbum de 15 Años - Celes"
+                            onerror="this.src='https://placehold.co/600x450/B9D6F2/14171A?text=Album+de+15+Anos'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-journal-charcoal text-journal-sky font-bold text-[10px] uppercase tracking-wider">
+                            ★ Trabajo Real
+                        </span>
+                        <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-white/95 border border-journal-charcoal text-[11px] font-bold text-journal-charcoal">
+                            🔍 Ampliar
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-extrabold text-lg text-journal-charcoal mb-2">
+                                Álbum de 15 Años "Celes"
+                            </h3>
+                            <p class="text-xs sm:text-sm text-journal-muted leading-relaxed mb-4">
+                                Encuadernación artesanal con cordón de yute, fondo en acuarela pastel, destellos dorados e ilustración personalizada.
+                            </p>
+                        </div>
+                        <button type="button" onclick="seleccionarProducto('Álbum Temático Mis 15 Años')" class="w-full py-2.5 rounded-full bg-journal-charcoal hover:bg-journal-cobalt text-white font-bold text-xs uppercase tracking-wider transition-colors">
+                            Cotizar este diseño →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Producto Real 2: Nuestro Libro de Aventuras -->
+                <article data-category="albumes" class="product-card tab-card flex flex-col group">
+                    <div class="relative aspect-[4/3] bg-journal-bg border-b border-journal-charcoal/15 overflow-hidden cursor-pointer" onclick="abrirLightbox('image_af68bf.jpg', 'Álbum Nuestro Libro de Aventuras — Acabado textura cuero vintage, lomo rojo anillado y esquineros negros', false)">
+                        <img 
+                            src="image_af68bf.jpg" 
+                            alt="Álbum Nuestro Libro de Aventuras"
+                            onerror="this.src='https://placehold.co/600x450/B9D6F2/14171A?text=Libro+de+Aventuras'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-journal-charcoal text-journal-sky font-bold text-[10px] uppercase tracking-wider">
+                            ★ Trabajo Real
+                        </span>
+                        <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-white/95 border border-journal-charcoal text-[11px] font-bold text-journal-charcoal">
+                            🔍 Ampliar
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-extrabold text-lg text-journal-charcoal mb-2">
+                                Nuestro Libro de Aventuras
+                            </h3>
+                            <p class="text-xs sm:text-sm text-journal-muted leading-relaxed mb-4">
+                                Acabado en textura tipo cuero vintage, lomo rojo anillado, esquineros reforzados y hojas gruesas para fotos.
+                            </p>
+                        </div>
+                        <button type="button" onclick="seleccionarProducto('Álbum Nuestro Libro de Aventuras')" class="w-full py-2.5 rounded-full bg-journal-charcoal hover:bg-journal-cobalt text-white font-bold text-xs uppercase tracking-wider transition-colors">
+                            Cotizar este diseño →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Producto 3: Cuadernos & Agendas -->
+                <article data-category="cuadernos" class="product-card tab-card flex flex-col group">
+                    <div class="relative aspect-[4/3] bg-journal-bg border-b border-journal-charcoal/15 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=800&q=80" 
+                            alt="Cuadernos Personalizados"
+                            onerror="this.src='https://placehold.co/600x450/B9D6F2/14171A?text=Cuadernos'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-journal-sticky border border-journal-charcoal text-journal-charcoal font-bold text-[10px] uppercase tracking-wider">
+                            Papelería
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-extrabold text-lg text-journal-charcoal mb-2">
+                                Cuadernos & Agendas a Medida
+                            </h3>
+                            <p class="text-xs sm:text-sm text-journal-muted leading-relaxed mb-4">
+                                Libretas universitarias, planners, diarios y recetarios con portada personalizada, nombre y laminado protector.
+                            </p>
+                        </div>
+                        <button type="button" onclick="seleccionarProducto('Cuaderno / Agenda Personalizada')" class="w-full py-2.5 rounded-full bg-white hover:bg-journal-sticky/50 text-journal-charcoal border-[1.5px] border-journal-charcoal font-bold text-xs uppercase tracking-wider transition-colors">
+                            Cotizar cuaderno →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Producto 4: Kits de Cumpleaños & Toppers 3D -->
+                <article data-category="celebraciones" class="product-card tab-card flex flex-col group">
+                    <div class="relative aspect-[4/3] bg-journal-bg border-b border-journal-charcoal/15 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80" 
+                            alt="Kits de Cumpleaños y Toppers"
+                            onerror="this.src='https://placehold.co/600x450/B9D6F2/14171A?text=Cumpleanos'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-journal-sticky border border-journal-charcoal text-journal-charcoal font-bold text-[10px] uppercase tracking-wider">
+                            Celebraciones
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-extrabold text-lg text-journal-charcoal mb-2">
+                                Kits de Cumpleaños & Toppers 3D
+                            </h3>
+                            <p class="text-xs sm:text-sm text-journal-muted leading-relaxed mb-4">
+                                Cake toppers en capas 3D, banderines, cajitas dulceras y decoración temática para celebrar a lo grande.
+                            </p>
+                        </div>
+                        <button type="button" onclick="seleccionarProducto('Kit de Cumpleaños / Cake Toppers 3D')" class="w-full py-2.5 rounded-full bg-white hover:bg-journal-sticky/50 text-journal-charcoal border-[1.5px] border-journal-charcoal font-bold text-xs uppercase tracking-wider transition-colors">
+                            Cotizar kit de fiesta →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Producto 5: Invitaciones & Tarjetería -->
+                <article data-category="celebraciones" class="product-card tab-card flex flex-col group">
+                    <div class="relative aspect-[4/3] bg-journal-bg border-b border-journal-charcoal/15 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" 
+                            alt="Invitaciones y Tarjetería"
+                            onerror="this.src='https://placehold.co/600x450/B9D6F2/14171A?text=Invitaciones'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-journal-sticky border border-journal-charcoal text-journal-charcoal font-bold text-[10px] uppercase tracking-wider">
+                            Eventos
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-extrabold text-lg text-journal-charcoal mb-2">
+                                Invitaciones & Tarjetería
+                            </h3>
+                            <p class="text-xs sm:text-sm text-journal-muted leading-relaxed mb-4">
+                                Invitaciones impresas con sobres artesanales o diseños digitales listos para enviar por WhatsApp.
+                            </p>
+                        </div>
+                        <button type="button" onclick="seleccionarProducto('Invitaciones y Tarjetería')" class="w-full py-2.5 rounded-full bg-white hover:bg-journal-sticky/50 text-journal-charcoal border-[1.5px] border-journal-charcoal font-bold text-xs uppercase tracking-wider transition-colors">
+                            Cotizar invitaciones →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Producto 6: Sets de Regalo -->
+                <article data-category="cuadernos" class="product-card tab-card flex flex-col group">
+                    <div class="relative aspect-[4/3] bg-journal-bg border-b border-journal-charcoal/15 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80" 
+                            alt="Sets de Regalo"
+                            onerror="this.src='https://placehold.co/600x450/B9D6F2/14171A?text=Regalos'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-journal-sticky border border-journal-charcoal text-journal-charcoal font-bold text-[10px] uppercase tracking-wider">
+                            Regalos
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-extrabold text-lg text-journal-charcoal mb-2">
+                                Sets de Regalo & Combos
+                            </h3>
+                            <p class="text-xs sm:text-sm text-journal-muted leading-relaxed mb-4">
+                                Combos personalizados de libreta + marcapáginas + tarjetas dedicatoria listos para regalar.
+                            </p>
+                        </div>
+                        <button type="button" onclick="seleccionarProducto('Set de Regalo / Libreta Especial')" class="w-full py-2.5 rounded-full bg-white hover:bg-journal-sticky/50 text-journal-charcoal border-[1.5px] border-journal-charcoal font-bold text-xs uppercase tracking-wider transition-colors">
+                            Cotizar combo →
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CÓMO FUNCIONA TU PEDIDO (3 PASOS ESTILO NOTAS) ==================== -->
+    <section id="proceso" class="py-16 sm:py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12">
+                <span class="font-hand text-2xl font-bold text-journal-cobalt">✦ Simple, cercano y digital</span>
+                <h2 class="font-display text-4xl sm:text-5xl text-journal-charcoal uppercase mt-1">
+                    ¿CÓMO HACES TU <span class="text-journal-sky">PEDIDO?</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white border-[1.5px] border-journal-charcoal rounded-3xl p-6 relative">
+                    <span class="w-10 h-10 rounded-xl bg-journal-charcoal text-journal-sky font-display text-xl flex items-center justify-center mb-4">01</span>
+                    <h3 class="font-extrabold text-base text-journal-charcoal mb-2">Cuéntanos tu idea</h3>
+                    <p class="text-xs sm:text-sm text-journal-muted leading-relaxed">
+                        Elige el álbum, cuaderno o kit de cumpleaños y envíanos la temática, colores y nombres por WhatsApp.
+                    </p>
+                </div>
+
+                <div class="bg-journal-sticky/45 border-[1.5px] border-journal-charcoal rounded-3xl p-6 relative">
+                    <span class="w-10 h-10 rounded-xl bg-journal-charcoal text-journal-sky font-display text-xl flex items-center justify-center mb-4">02</span>
+                    <h3 class="font-extrabold text-base text-journal-charcoal mb-2">Aprobamos el diseño</h3>
+                    <p class="text-xs sm:text-sm text-journal-charcoal/80 leading-relaxed">
+                        Preparamos un boceto digital previo para que lo revises desde tu celular antes de imprimir y armar.
+                    </p>
+                </div>
+
+                <div class="bg-white border-[1.5px] border-journal-charcoal rounded-3xl p-6 relative">
+                    <span class="w-10 h-10 rounded-xl bg-journal-charcoal text-journal-sky font-display text-xl flex items-center justify-center mb-4">03</span>
+                    <h3 class="font-extrabold text-base text-journal-charcoal mb-2">Armado & Entrega</h3>
+                    <p class="text-xs sm:text-sm text-journal-muted leading-relaxed">
+                        Encuadernamos y cortamos cada detalle a mano para entregarte un recuerdo listo para disfrutar.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== COTIZADOR CONECTADO A WHATSAPP (+591 77234605) ==================== -->
+    <section id="cotizar" class="py-16 sm:py-20 border-t border-journal-charcoal/15">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="tab-card bg-white grid grid-cols-1 lg:grid-cols-12">
+                
+                <!-- Columna Negra Izquierda -->
+                <div class="lg:col-span-4 bg-journal-charcoal text-white p-7 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="font-hand text-2xl text-journal-sky block">✦ Hagámoslo realidad</span>
+                        <h2 class="font-display text-4xl uppercase tracking-wide mt-1 leading-none">
+                            COTIZA TU <span class="text-journal-sky">IDEA</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-white/75 mt-4 leading-relaxed">
+                            Completa los datos y te enviaremos directo a nuestro WhatsApp con tu solicitud lista para atenderte.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-white/15 space-y-3 text-xs">
+                        <div>
+                            <p class="text-journal-sky font-bold uppercase tracking-wider">WhatsApp Directo</p>
+                            <p class="text-lg font-extrabold">+591 77234605</p>
+                            <p class="text-white/60 text-[11px]">Recomendamos pedir con 5 a 7 días de anticipación.</p>
+                        </div>
+                        <div class="pt-2 flex flex-wrap gap-2">
+                            <a href="https://www.instagram.com/planetaazulbolivia_/?hl=es" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-journal-sky hover:text-journal-charcoal text-white font-semibold transition-colors">
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                                @planetaazulbolivia_
+                            </a>
+                            <a href="https://www.facebook.com/share/16PDuLw6js/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-journal-sky hover:text-journal-charcoal text-white font-semibold transition-colors">
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                                Facebook
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario Derecho -->
+                <div class="lg:col-span-8 p-6 sm:p-10 bg-journal-card">
+                    <form id="quote-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="nombre" class="block text-xs font-extrabold uppercase tracking-wider text-journal-charcoal mb-1.5">
+                                    Tu Nombre *
+                                </label>
+                                <input type="text" id="nombre" name="nombre" required placeholder="Ej. Valeria Mendoza"
+                                    class="w-full px-4 py-3 rounded-xl bg-white border-[1.5px] border-journal-charcoal text-journal-charcoal placeholder:text-journal-muted/50 focus:outline-none focus:ring-2 focus:ring-journal-sky text-sm">
+                            </div>
+
+                            <div>
+                                <label for="producto" class="block text-xs font-extrabold uppercase tracking-wider text-journal-charcoal mb-1.5">
+                                    ¿Qué deseas crear? *
+                                </label>
+                                <select id="producto" name="producto" required
+                                    class="w-full px-4 py-3 rounded-xl bg-white border-[1.5px] border-journal-charcoal text-journal-charcoal focus:outline-none focus:ring-2 focus:ring-journal-sky text-sm">
+                                    <option value="Álbum Temático Mis 15 Años">Álbum Temático Mis 15 Años</option>
+                                    <option value="Álbum Nuestro Libro de Aventuras">Álbum Nuestro Libro de Aventuras</option>
+                                    <option value="Álbum Fotográfico Personalizado">Álbum Fotográfico Personalizado</option>
+                                    <option value="Cuaderno / Agenda Personalizada">Cuaderno / Agenda Personalizada</option>
+                                    <option value="Set de Regalo / Libreta Especial">Set de Regalo / Libreta Especial</option>
+                                    <option value="Kit de Cumpleaños / Cake Toppers 3D">Kit de Cumpleaños / Cake Toppers 3D</option>
+                                    <option value="Invitaciones y Tarjetería">Invitaciones y Tarjetería</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="fecha" class="block text-xs font-extrabold uppercase tracking-wider text-journal-charcoal mb-1.5">
+                                Fecha del evento o entrega (opcional)
+                            </label>
+                            <input type="date" id="fecha" name="fecha"
+                                class="w-full px-4 py-3 rounded-xl bg-white border-[1.5px] border-journal-charcoal text-journal-charcoal focus:outline-none focus:ring-2 focus:ring-journal-sky text-sm">
+                        </div>
+
+                        <div>
+                            <label for="detalles" class="block text-xs font-extrabold uppercase tracking-wider text-journal-charcoal mb-1.5">
+                                Temática, colores o nombres *
+                            </label>
+                            <textarea id="detalles" name="detalles" rows="3" required placeholder="Ej. Quisiera un álbum de 15 años con temática floral y el nombre 'Valeria' en la portada..."
+                                class="w-full px-4 py-3 rounded-xl bg-white border-[1.5px] border-journal-charcoal text-journal-charcoal placeholder:text-journal-muted/50 focus:outline-none focus:ring-2 focus:ring-journal-sky text-sm resize-none"></textarea>
+                        </div>
+
+                        <!-- Vista previa en vivo del mensaje -->
+                        <div class="p-3.5 rounded-xl bg-journal-sticky/35 border border-journal-cobalt/40">
+                            <span class="block text-[10px] font-extrabold uppercase tracking-wider text-journal-cobalt mb-1">
+                                Vista previa de tu mensaje:
+                            </span>
+                            <p id="whatsapp-preview-text" class="text-xs text-journal-charcoal whitespace-pre-line leading-relaxed"></p>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 px-6 rounded-full bg-journal-charcoal hover:bg-journal-cobalt text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors shadow-md">
+                            Enviar Cotización por WhatsApp →
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-journal-charcoal text-white py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/15">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-white p-1 flex items-center justify-center">
+                        <img src="2.png" alt="Logo Planeta Azul" onerror="this.src='https://placehold.co/80x80/B9D6F2/14171A?text=PA'" class="w-full h-full object-contain">
+                    </div>
+                    <div>
+                        <span class="font-display text-2xl tracking-wide text-white block leading-none">PLANETA AZUL</span>
+                        <span class="font-hand text-lg text-journal-sky">papelería creativa & recuerdos</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6 text-xs font-semibold text-white/80">
+                    <a href="#inicio" class="hover:text-journal-sky">Inicio</a>
+                    <a href="#categorias" class="hover:text-journal-sky">Categorías</a>
+                    <a href="#catalogo" class="hover:text-journal-sky">Trabajos Reales</a>
+                    <a href="#cotizar" class="hover:text-journal-sky">Cotizar</a>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-2.5">
+                    <a href="https://www.instagram.com/planetaazulbolivia_/?hl=es" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       aria-label="Instagram Planeta Azul"
+                       class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-journal-sky hover:text-journal-charcoal text-white font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-colors">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                        Instagram
+                    </a>
+                    <a href="https://www.facebook.com/share/16PDuLw6js/?mibextid=wwXIfr" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       aria-label="Facebook Planeta Azul"
+                       class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-journal-sky hover:text-journal-charcoal text-white font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-colors">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        Facebook
+                    </a>
+                    <a href="https://wa.me/59177234605?text=Hola%20Planeta%20Azul%20%F0%9F%8C%8E%E2%9C%A8%2C%20me%20gustar%C3%ADa%20cotizar%20un%20dise%C3%B1o%20personalizado." 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="px-5 py-2.5 rounded-full bg-journal-sky text-journal-charcoal font-extrabold text-xs uppercase tracking-wider hover:bg-white transition-colors">
+                        WhatsApp: 77234605
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-white/60 gap-2">
+                <p>© 2026 Planeta Azul. Todos los derechos reservados.</p>
+                <p class="font-hand text-base text-journal-sky">Hecho a mano con amor ✦</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante WhatsApp -->
+    <a href="https://wa.me/59177234605?text=Hola%20Planeta%20Azul%20%F0%9F%8C%8E%E2%9C%A8%2C%20me%20gustar%C3%ADa%20cotizar%20un%20dise%C3%B1o%20personalizado." 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Contactar por WhatsApp"
+       class="fixed bottom-5 right-5 z-40 px-4 py-3 rounded-full bg-journal-charcoal hover:bg-journal-cobalt text-white border-2 border-white font-bold text-xs uppercase tracking-wider shadow-lg flex items-center gap-2 transition-colors">
+        <span>💬</span>
+        <span class="hidden sm:inline">WhatsApp</span>
+    </a>
+
+    <!-- ==================== LIGHTBOX / VISOR AMPLIADO ==================== -->
+    <div id="product-lightbox" class="fixed inset-0 z-50 hidden bg-journal-charcoal/85 backdrop-blur-xs flex items-center justify-center p-4" onclick="cerrarLightbox()">
+        <div class="bg-white border-2 border-journal-charcoal rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+            <div class="bg-journal-charcoal text-white px-5 py-3 flex items-center justify-between">
+                <span class="font-display text-lg tracking-wide text-journal-sky">VISTA PREVIA DEL TRABAJO</span>
+                <button type="button" onclick="cerrarLightbox()" class="px-3 py-1 rounded-full bg-white text-journal-charcoal font-bold text-xs">
+                    Cerrar ×
+                </button>
+            </div>
+            <div class="bg-journal-bg flex items-center justify-center max-h-[68vh] overflow-hidden p-4">
+                <img id="lightbox-img" src="" alt="Vista ampliada" class="max-h-[60vh] w-auto object-contain rounded-2xl border border-journal-charcoal/20 transition-transform duration-300">
+            </div>
+            <div class="p-5 bg-white flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-journal-charcoal/15">
+                <p id="lightbox-caption" class="text-xs sm:text-sm font-bold text-journal-charcoal text-center sm:text-left"></p>
+                <button type="button" id="lightbox-quote-btn" class="shrink-0 px-5 py-2.5 rounded-full bg-journal-charcoal hover:bg-journal-cobalt text-white font-bold text-xs uppercase tracking-wider transition-colors">
+                    Cotizar este diseño →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // 1. Menú móvil
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuText = document.getElementById('menu-text');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden');
+                menuText.textContent = isHidden ? 'Cerrar' : 'Menú';
+            });
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuText.textContent = 'Menú';
+                });
+            });
+        }
+
+        // 2. Filtro de categorías
+        function filtrarCatalogo(categoria, btnSeleccionado) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-journal-charcoal', 'text-white');
+                btn.classList.add('bg-white', 'text-journal-charcoal', 'border', 'border-journal-charcoal');
+            });
+
+            btnSeleccionado.classList.remove('bg-white', 'text-journal-charcoal', 'border', 'border-journal-charcoal');
+            btnSeleccionado.classList.add('bg-journal-charcoal', 'text-white');
+
+            document.querySelectorAll('.product-card').forEach(card => {
+                const cats = card.dataset.category ? card.dataset.category.split(' ') : [];
+                if (categoria === 'todos' || cats.includes(categoria)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // 3. Visor Ampliado (Lightbox)
+        function abrirLightbox(src, titulo, rotar180) {
+            const modal = document.getElementById('product-lightbox');
+            const img = document.getElementById('lightbox-img');
+            const caption = document.getElementById('lightbox-caption');
+            const quoteBtn = document.getElementById('lightbox-quote-btn');
+
+            img.src = src;
+            if (rotar180) {
+                img.classList.add('rotate-180');
+            } else {
+                img.classList.remove('rotate-180');
+            }
+
+            caption.textContent = titulo;
+            quoteBtn.onclick = function() {
+                cerrarLightbox();
+                const nombreCorto = titulo.includes('15 Años') 
+                    ? 'Álbum Temático Mis 15 Años' 
+                    : 'Álbum Nuestro Libro de Aventuras';
+                seleccionarProducto(nombreCorto);
+            };
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarLightbox() {
+            document.getElementById('product-lightbox').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') cerrarLightbox();
+        });
+
+        // 4. Seleccionar producto y desplazarse al formulario
+        function seleccionarProducto(nombreProducto) {
+            const selectProducto = document.getElementById('producto');
+            selectProducto.value = nombreProducto;
+            actualizarVistaPrevia();
+
+            const seccionCotizar = document.getElementById('cotizar');
+            if (seccionCotizar) {
+                seccionCotizar.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            setTimeout(() => {
+                const detallesInput = document.getElementById('detalles');
+                if (detallesInput) detallesInput.focus();
+            }, 500);
+        }
+
+        // 5. Vista previa y envío a WhatsApp (+591 77234605)
+        const formCotizacion = document.getElementById('quote-form');
+        const previewText = document.getElementById('whatsapp-preview-text');
+        const WHATSAPP_NUMBER = '59177234605';
+
+        function construirMensajeWhatsApp() {
+            const nombre = (document.getElementById('nombre')?.value || '').trim();
+            const producto = document.getElementById('producto')?.value || 'Producto personalizado';
+            const fecha = document.getElementById('fecha')?.value || '';
+            const detalles = (document.getElementById('detalles')?.value || '').trim();
+
+            let mensaje = `Hola *Planeta Azul* 🌎✨, me gustaría cotizar un pedido:\n\n`;
+            if (nombre) mensaje += `• *Nombre:* ${nombre}\n`;
+            mensaje += `• *Producto:* ${producto}\n`;
+            if (fecha) mensaje += `• *Fecha estimada:* ${fecha}\n`;
+            if (detalles) mensaje += `• *Detalles / Temática:* ${detalles}\n`;
+            mensaje += `\n¡Quedo atento/a a su respuesta!`;
+            return mensaje;
+        }
+
+        function actualizarVistaPrevia() {
+            if (previewText) {
+                previewText.textContent = construirMensajeWhatsApp();
+            }
+        }
+
+        if (formCotizacion) {
+            formCotizacion.addEventListener('input', actualizarVistaPrevia);
+            formCotizacion.addEventListener('change', actualizarVistaPrevia);
+            formCotizacion.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const urlWhatsApp = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(construirMensajeWhatsApp())}`;
+                window.open(urlWhatsApp, '_blank', 'noopener,noreferrer');
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', actualizarVistaPrevia);
+    </script>
+</body>
+</html>
